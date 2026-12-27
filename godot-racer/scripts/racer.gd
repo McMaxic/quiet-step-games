@@ -91,7 +91,7 @@ func _build_car() -> void:
 	var box := BoxShape3D.new()
 	box.size = Vector3(1.78, 0.9, 3.65)
 	shape.shape = box
-	shape.position.y = 0.72
+	shape.position.y = 0.5
 	add_child(shape)
 
 
