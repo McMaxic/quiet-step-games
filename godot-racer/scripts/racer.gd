@@ -57,9 +57,9 @@ func reset_car(at: Vector3, yaw: float) -> void:
 
 
 func _build_car() -> void:
-	var paint := _material(Color("#b7d77f"), 0.28, 0.42)
-	var dark := _material(Color("#202a24"), 0.72, 0.08)
-	var glass := _material(Color("#6e9a98"), 0.18, 0.36)
+	var paint := _material(Color("#c94d3b"), 0.28, 0.42)
+	var dark := _material(Color("#18382f"), 0.72, 0.08)
+	var glass := _material(Color("#a6d8d1"), 0.18, 0.36)
 	var tire := _material(Color("#171a18"), 0.96, 0.0)
 	var lamp := _material(Color("#ffe7a4"), 0.22, 0.12)
 	lamp.emission_enabled = true
