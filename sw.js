@@ -1,0 +1,5 @@
+const CACHE = "quiet-step-games-v1";
+const CORE = ["./", "index.html", "fireflies/", "fireflies/index.html", "fireflies/style.css", "fireflies/script.js", "favicon.svg", "manifest.json"];
+self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE))); self.skipWaiting(); });
+self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("quiet-step-games-") && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", event => { const request = event.request; if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return; event.respondWith(fetch(request).then(response => { if (response.ok) caches.open(CACHE).then(cache => cache.put(request, response.clone())); return response; }).catch(async () => { const cached = await caches.open(CACHE).then(cache => cache.match(request, {ignoreSearch:true})); if (cached) return cached; throw new Error("offline and not cached"); })); });

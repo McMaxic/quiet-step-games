@@ -1,0 +1,19 @@
+{
+  "name": "Тихий ход — отдельные мини-игры",
+  "short_name": "Тихий ход",
+  "description": "Небольшие самостоятельные игры для тихих вечеров.",
+  "lang": "ru",
+  "start_url": "./fireflies/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111310",
+  "theme_color": "#111310",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
